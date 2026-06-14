@@ -1,0 +1,582 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
+    <title>تأخر الكلام | أسئلة أكمل (الفصل الثالث والرابع)</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            transition: background-color 0.25s ease, color 0.2s ease, border-color 0.2s ease;
+        }
+
+        body {
+            font-family: 'Tajawal', 'Segoe UI', 'Cairo', system-ui, -apple-system, sans-serif;
+            background-color: #f4f7fc;
+            color: #1e2a3e;
+            line-height: 1.5;
+            padding: 2rem 1.5rem;
+        }
+
+        /* Dark mode styles */
+        body.dark {
+            background-color: #121826;
+            color: #eef2ff;
+        }
+
+        body.dark .quiz-container {
+            background: #1e293b;
+            box-shadow: 0 12px 30px rgba(0, 0, 0, 0.5);
+        }
+
+        body.dark .chapter-card {
+            background: #0f172a;
+            border-color: #334155;
+        }
+
+        body.dark .question-item {
+            background: #111827;
+            border-right: 4px solid #3b82f6;
+        }
+
+        body.dark .question-text {
+            color: #f1f5f9;
+        }
+
+        body.dark .check-btn {
+            background: #2d3a4e;
+            color: #e2e8f0;
+        }
+
+        body.dark .check-btn:hover {
+            background: #3b4e6b;
+        }
+
+        body.dark .feedback {
+            background: #0f172a;
+            border-right-color: #3b82f6;
+        }
+
+        body.dark .chapter-title {
+            color: #94a3b8;
+        }
+
+        body.dark .theme-toggle {
+            background: #334155;
+            color: #facc15;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.3);
+        }
+
+        /* main container */
+        .main-wrapper {
+            max-width: 1300px;
+            margin: 0 auto;
+        }
+
+        /* header & theme */
+        .header-area {
+            display: flex;
+            justify-content: space-between;
+            align-items: baseline;
+            flex-wrap: wrap;
+            margin-bottom: 2rem;
+            border-bottom: 2px solid #cbd5e1;
+            padding-bottom: 0.75rem;
+        }
+
+        body.dark .header-area {
+            border-bottom-color: #334155;
+        }
+
+        h1 {
+            font-size: 2rem;
+            font-weight: 800;
+            background: linear-gradient(135deg, #1e3c72, #2b4f8c);
+            background-clip: text;
+            -webkit-background-clip: text;
+            color: transparent;
+        }
+
+        body.dark h1 {
+            background: linear-gradient(135deg, #a5f3fc, #7dd3fc);
+            background-clip: text;
+            -webkit-background-clip: text;
+            color: transparent;
+        }
+
+        .theme-toggle {
+            background: white;
+            border: none;
+            border-radius: 60px;
+            padding: 0.6rem 1.4rem;
+            font-size: 1rem;
+            font-weight: bold;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            box-shadow: 0 2px 6px rgba(0,0,0,0.1);
+            font-family: inherit;
+            transition: 0.2s;
+        }
+
+        .theme-toggle:hover {
+            transform: scale(1.02);
+        }
+
+        /* chapter tabs */
+        .chapters-nav {
+            display: flex;
+            gap: 1.2rem;
+            margin-bottom: 2rem;
+            flex-wrap: wrap;
+            border-bottom: 1px solid #d1d5db;
+            padding-bottom: 0.5rem;
+        }
+
+        .chapter-tab {
+            background: transparent;
+            border: none;
+            font-size: 1.25rem;
+            font-weight: 700;
+            padding: 0.5rem 1.2rem;
+            cursor: pointer;
+            border-radius: 40px;
+            font-family: inherit;
+            color: #2c3e66;
+            transition: all 0.2s;
+        }
+
+        body.dark .chapter-tab {
+            color: #b9c8ff;
+        }
+
+        .chapter-tab.active {
+            background: #1e4a76;
+            color: white;
+            box-shadow: 0 4px 10px rgba(0, 0, 0, 0.1);
+        }
+
+        body.dark .chapter-tab.active {
+            background: #3b82f6;
+            color: white;
+        }
+
+        .chapter-tab:hover:not(.active) {
+            background: #e2e8f0;
+        }
+
+        body.dark .chapter-tab:hover:not(.active) {
+            background: #2d3a4e;
+            color: #f1f5f9;
+        }
+
+        /* quiz panels */
+        .quiz-panel {
+            display: none;
+            animation: fade 0.25s ease;
+        }
+
+        .quiz-panel.active-panel {
+            display: block;
+        }
+
+        @keyframes fade {
+            from { opacity: 0; transform: translateY(6px);}
+            to { opacity: 1; transform: translateY(0);}
+        }
+
+        .chapter-card {
+            background: white;
+            border-radius: 32px;
+            padding: 1.8rem 1.5rem;
+            margin-bottom: 2rem;
+            box-shadow: 0 12px 30px rgba(0, 0, 0, 0.08);
+            border: 1px solid #eef2ff;
+        }
+
+        .chapter-title {
+            font-size: 1.8rem;
+            font-weight: 700;
+            margin-bottom: 1.25rem;
+            padding-right: 0.5rem;
+            border-right: 6px solid #0284c7;
+        }
+
+        body.dark .chapter-title {
+            border-right-color: #60a5fa;
+        }
+
+        .questions-grid {
+            display: flex;
+            flex-direction: column;
+            gap: 1.2rem;
+        }
+
+        .question-item {
+            background: #ffffffdd;
+            backdrop-filter: blur(2px);
+            background: #f9fafb;
+            border-radius: 24px;
+            padding: 1rem 1.5rem;
+            border-right: 5px solid #2c7da0;
+            transition: all 0.2s;
+        }
+
+        body.dark .question-item {
+            background: #1e293b;
+        }
+
+        .question-text {
+            font-size: 1rem;
+            font-weight: 500;
+            margin-bottom: 0.9rem;
+            line-height: 1.6;
+        }
+
+        .blank-area {
+            display: inline-block;
+            min-width: 110px;
+            background: #fef9e3;
+            padding: 0.1rem 0.4rem;
+            border-radius: 12px;
+            font-weight: 700;
+            color: #b45309;
+            border-bottom: 2px dashed #f59e0b;
+        }
+
+        body.dark .blank-area {
+            background: #2d3e2b;
+            color: #facc15;
+            border-bottom-color: #eab308;
+        }
+
+        .answer-row {
+            display: flex;
+            flex-wrap: wrap;
+            align-items: center;
+            gap: 12px;
+            margin-top: 8px;
+        }
+
+        .answer-input {
+            flex: 2;
+            min-width: 180px;
+            padding: 0.6rem 1rem;
+            border-radius: 28px;
+            border: 1px solid #cbd5e1;
+            background: white;
+            font-family: inherit;
+            font-size: 0.9rem;
+            transition: 0.2s;
+        }
+
+        body.dark .answer-input {
+            background: #0f172a;
+            border-color: #475569;
+            color: #e2e8f0;
+        }
+
+        .answer-input:focus {
+            outline: none;
+            border-color: #0284c7;
+            box-shadow: 0 0 0 2px rgba(2,132,199,0.2);
+        }
+
+        .check-btn {
+            background: #eef2ff;
+            border: none;
+            padding: 0.5rem 1.2rem;
+            border-radius: 32px;
+            font-weight: bold;
+            cursor: pointer;
+            font-family: inherit;
+            transition: 0.15s;
+            color: #1e293b;
+        }
+
+        .check-btn:hover {
+            background: #cbdffc;
+            transform: scale(0.97);
+        }
+
+        .feedback {
+            font-size: 0.85rem;
+            margin-top: 8px;
+            padding: 5px 12px;
+            border-radius: 28px;
+            display: inline-block;
+            background: #f1f5f9;
+            border-right: 3px solid #94a3b8;
+        }
+
+        .feedback.correct {
+            background: #dcfce7;
+            border-right-color: #15803d;
+            color: #14532d;
+        }
+        body.dark .feedback.correct {
+            background: #14532d;
+            color: #bbf7d0;
+            border-right-color: #4ade80;
+        }
+
+        .feedback.wrong {
+            background: #ffe4e2;
+            border-right-color: #b91c1c;
+            color: #991b1b;
+        }
+        body.dark .feedback.wrong {
+            background: #7f1a1a;
+            color: #fecaca;
+            border-right-color: #f87171;
+        }
+
+        hr {
+            margin: 1rem 0;
+            border-color: #e2e8f0;
+        }
+        body.dark hr {
+            border-color: #334155;
+        }
+
+        .footer-note {
+            text-align: center;
+            font-size: 0.85rem;
+            margin-top: 2rem;
+            opacity: 0.7;
+        }
+
+        @media (max-width: 650px) {
+            body {
+                padding: 1rem;
+            }
+            .question-item {
+                padding: 1rem;
+            }
+            .answer-row {
+                flex-direction: column;
+                align-items: stretch;
+            }
+        }
+    </style>
+</head>
+<body>
+<div class="main-wrapper">
+    <div class="header-area">
+        <h1>📖 أسئلة أكمل (الفصل الثالث والرابع)</h1>
+        <button class="theme-toggle" id="themeToggleBtn" aria-label="الوضع الليلي/النهاري">🌙 الوضع الليلي</button>
+    </div>
+
+    <!-- tabs -->
+    <div class="chapters-nav">
+        <button class="chapter-tab active" data-chapter="chapter3">📘 الفصل الثالث: أدوات التقييم (20 سؤال)</button>
+        <button class="chapter-tab" data-chapter="chapter4">📗 الفصل الرابع: المنهج الوصفي والنماذج (20 سؤال)</button>
+    </div>
+
+    <!-- الفصل الثالث -->
+    <div id="chapter3Panel" class="quiz-panel active-panel">
+        <div class="chapter-card">
+            <div class="chapter-title">🗂️ الفصل الثالث – اختبارات واستراتيجيات جمع العينات</div>
+            <div class="questions-grid" id="chapter3Questions"></div>
+        </div>
+    </div>
+
+    <!-- الفصل الرابع -->
+    <div id="chapter4Panel" class="quiz-panel">
+        <div class="chapter-card">
+            <div class="chapter-title">📋 الفصل الرابع – التقيم الوصفي وتحليل العينة اللغوية</div>
+            <div class="questions-grid" id="chapter4Questions"></div>
+        </div>
+    </div>
+    <div class="footer-note">✏️ املأ الفراغ ثم اضغط (تحقق) • الإجابة المطلوبة قصيرة (1-4 كلمات)</div>
+</div>
+
+<script>
+    // ----------------------------------------------
+    // بيانات الأسئلة - الفصل الثالث (20 سؤالاً - أكمل)
+    // ----------------------------------------------
+    const chapter3Data = [
+        { text: "اختبار .......... يقيس قدرة الطفل على الفهم والإستقبال السمعي عبر الإجابة بـ (نعم/لا) على 50 سؤالاً.", answer: "الاستقبال السمعي" },
+        { text: "اختبار الاستقبال البصري يتكون من .......... فقرة ويتوقف بعد 3 إجابات خاطئة متتالية.", answer: "40" },
+        { text: "اختبار الترابط السمعي يفحص قدرة الطفل على إكمال جمل متجانسة مثل (محمد ولد ومريم ..........).", answer: "بنت" },
+        { text: "اختبار التعبير اللفظي يقيّم قدرة الطفل عبر تفسير وشرح 5 أشياء هي: مسمار، كرة، مكعب خشبي، ملعقة و ..........", answer: "زر" },
+        { text: "اختبار التذكر السمعي يُقيّم الذاكرة السمعية عبر تذكر سلاسل أرقام تصل إلى .......... أرقام.", answer: "8" },
+        { text: "اختبار التذكر البصري يختبر الذاكرة البصرية التسلسلية عبر عرض أشكال لا معنى لها لمدة .......... ثوانٍ.", answer: "5" },
+        { text: "اختبار التركيب الصوتي يطلب من الطفل دمج وتركيب أصوات تفصل بينها فترة زمنية قدرها .......... ثانية.", answer: "نصف" },
+        { text: "اختبار الترابط البصري يهدف لقياس مدى قدرة الطفل على الربط بين المثيرات البصرية ........... أو ذات العلاقة.", answer: "المتجانسة" },
+        { text: "اختبار التعبير العملي يختبر قدرة الطفل على التعبير .......... أو عملياً لبيان استخدام الأشياء.", answer: "يدوياً" },
+        { text: "اختبار تكميل القواعدي السمعي يشتمل على .......... فقرة تُعطى عليها درجة واحدة لكل إجابة صحيحة.", answer: "30" },
+        { text: "اختبار الإكمال البصري يفحص قدرة الطفل على إدراك وتمييز موضوعات أو .......... ناقصة.", answer: "أشكال" },
+        { text: "اختبار الإكمال السمعي هو اختبار احتياطي لتقييم قدرة المفحوص على إكمال مفردات .......... في مستوى الصعوبة.", answer: "ناقصة" },
+        { text: "اختبار التذكر السمعي يتكون من 28 فقرة ويوقف بعد فشل الطفل في إجابتين .......... متتاليتين.", answer: "خاطئتين" },
+        { text: "في اختبار التعبير اللفظي تُقيّم الإجابة بناءً على معايير تشمل: الصفة، التصنيف، اللون، الشكل، ........... والوظيفة.", answer: "التركيب" },
+        { text: "اختبار الاستقبال السمعي يتوقف بعد فشل الطفل في .......... فقرات متتالية.", answer: "3" },
+        { text: "اختبار التركيب الصوتي يحتوي على 32 فقرة ويتوقف بعد .......... إجابات فاشلة متتالية.", answer: "3" },
+        { text: "من اختبارات الاحتياط في الفصل الثالث: اختبار التركيب الصوتي واختبار .......... السمعي.", answer: "الإكمال" },
+        { text: "اختبار التذكر البصري يصل الحد الأقصى إلى تذكر .......... أشكال.", answer: "8" },
+        { text: "اختبار الترابط البصري يُقيّم الإدراك البصري من خلال الربط بين مثيرات بصرية متجانسة أو ...........", answer: "ذات علاقة" },
+        { text: "في اختبار التعبير اللفظي يتم تقييم شرح الطفل لأشياء مثل ........... (أداة للربط) والمسمار والملعقة.", answer: "الزر" }
+    ];
+
+    // ----------------------------------------------
+    // الفصل الرابع (20 سؤالاً - أكمل) مستوحاة من الملف الرابع
+    // ----------------------------------------------
+    const chapter4Data = [
+        { text: "المهام الأساسية للتقييم: تقرير بمعاناة الطفل، الوصف الدقيق للمستوى الحالي، وتحديد المشكلات ذات الأثر .......... مع التأخر اللغوي.", answer: "المتبادل" },
+        { text: "من مميزات الطريقة الوصفية: تعطي تصوراً عاماً للغة كأداة .......... وتتيح خلق مواقف متنوعة.", answer: "تواصل" },
+        { text: "من النقاط التي تؤخذ على الطريقة الوصفية: تحتاج خبرة عالية لدى المعالج وتحتاج .......... كبيراً.", answer: "وقتاً" },
+        { text: "على المعالج أن يتحلى بـ .......... ليجمع معلومات كافية قبل الجلسة ويبني جسور محبة.", answer: "الحسن العيادي" },
+        { text: "من أساليب المحادثة المثيرة: أغراض الكلام، الاستجابة، إلقاء التحية، التعبير عن المشاعر، الافتراض وحل المشكلات، ........... والتوقع والاحتجاج والتعليل المنطقي.", answer: "الاختيار" },
+        { text: "من أساليب الاستثارة اللغوية: الإشارة إلى صورة أو مجسم، وصفه، وطلب .......... معين.", answer: "عمل" },
+        { text: "عند تحليل العينة اللغوية يجب تسجيل ما يدور داخل الجلسة بالكتابة .......... (توثيق الأصوات والكلمات).", answer: "الصوتية" },
+        { text: "ميزات الكلام تشمل: معدل طول النطق اللغوي، التكرار، ومدى ...........", answer: "مناسبته" },
+        { text: "بناء اللغة هو نظام .......... اللغة الذي يستخدمه المتكلم.", answer: "تشفير" },
+        { text: "الاتجاه الكمي في التحليل البنائي يستخدم أساليب كمية مثل قياس معدل طول الكلمة بقسمة عدد الصوتيات على .......... المنطوقة.", answer: "الكلمات" },
+        { text: "المستوى الصرفي يهتم ببناء الكلمة من الداخل (الإفراد، التثنية، ...........).", answer: "الجمع" },
+        { text: "العمليات الفونولوجية تنقسم ثلاثة أقسام: بناء المقاطع، المساواة، و ...........", answer: "الاستبدال" },
+        { text: "في تحليل المحتوى (مستوى المعاني) على مستوى المفردة: العلاقات بين المفردات (الترادف، التضاد، تعدد المعاني، اجتماع كلمات في مجموعات ...........).", answer: "معنوية" },
+        { text: "من الأمور التي يجب على الأخصائي الانتباه إليها: التنويع في استخدام الأساليب وملاحظة قدرة الطفل على تغيير أسلوب حديثه بناءً على الموقف ونوع ...........", answer: "المتلقي" },
+        { text: "أدوات الربط الموضوعي واللغوي تشمل: المرجع، الحذف، و ........... (استخدام حروف العطف).", answer: "الربط" },
+        { text: "نموذج تقييم مهارات اللغة وتأخر الكلام يتألف من .......... فقرة تغطي من الميلاد حتى ست سنوات.", answer: "110" },
+        { text: "الجدول يوضح أن عدد فقرات البعد السابع (من سنتين حتى 3 سنوات) هو .......... فقرة.", answer: "15" },
+        { text: "في إجراءات التقييم بالنموذج: يعطى الطفل ثلاث محاولات، وعلامة (+) إذا تمكن من القيام بالسلوك النهائي، وعلامة (-) إذا لم ...........", answer: "يتمكن" },
+        { text: "استمارة خلاصة تقييم المهارات اللغوية تحتوي على أربعة أعمدة لتاريخ التقييم (تقييم أول، ثاني، ثالث، ...........).", answer: "رابع" },
+        { text: "البعد الثامن في المقياس (من 3 حتى 4 سنوات) يبدأ من الفقرة 65 حتى الفقرة .......... (فقرة 85).", answer: "85" }
+    ];
+
+    // دالة توليد أسئلة الفصل مع نقط ومدخلات
+    function renderQuestions(containerId, questionsArray) {
+        const container = document.getElementById(containerId);
+        if (!container) return;
+        container.innerHTML = '';
+        questionsArray.forEach((item, idx) => {
+            const qNumber = idx + 1;
+            // استبدال النقاط في عرض السؤال (نضيف فراغات واضحة)
+            let displayText = item.text;
+            // إضافة تمثيل بصري للفراغ في النص الأصلي (إن وجد)
+            if (!displayText.includes('..........')) {
+                // أحيانا النص قد لا يحتوي على نقاط بشكل ظاهر، نجعلها في مكان مناسب
+                displayText = displayText.replace(/_____/g, '..........');
+                if (!displayText.includes('..........')) displayText += ' ..........';
+            }
+            // فصل: نصنع HTML
+            const questionDiv = document.createElement('div');
+            questionDiv.className = 'question-item';
+            // إظهار النص مع تمييز الفراغ
+            const textWithBlank = displayText.replace(/\.\.\.\.\.\.\.\.\.\./g, '<span class="blank-area">............</span>');
+            questionDiv.innerHTML = `
+                <div class="question-text">${qNumber}. ${textWithBlank}</div>
+                <div class="answer-row">
+                    <input type="text" class="answer-input" placeholder="اكمل الفراغ هنا..." data-qid="${containerId}_${idx}" autocomplete="off">
+                    <button class="check-btn" data-idx="${idx}" data-chapter="${containerId}">✅ تحقق</button>
+                </div>
+                <div class="feedback" id="fb_${containerId}_${idx}"></div>
+            `;
+            container.appendChild(questionDiv);
+        });
+
+        // إضافة أحداث بعد الإدراج
+        const btns = container.querySelectorAll('.check-btn');
+        btns.forEach(btn => {
+            btn.addEventListener('click', (e) => {
+                const idx = parseInt(btn.dataset.idx);
+                const chapterKey = btn.dataset.chapter; // "chapter3Questions" أو "chapter4Questions"
+                let questionArray = chapterKey === 'chapter3Questions' ? chapter3Data : chapter4Data;
+                const questionObj = questionArray[idx];
+                const inputField = btn.parentElement.querySelector('.answer-input');
+                const userAnswer = inputField.value.trim();
+                const correctAnswerRaw = questionObj.answer;
+                // مقارنة مرنة (إزالة علامات التشكيل الخفيفة وتحويل إلى صيغة موحدة)
+                const normalize = (str) => str.replace(/[\u064B-\u065F]/g, '').trim().toLowerCase().replace(/[ًٌٍَُِّْ]/g, '');
+                const isCorrect = normalize(userAnswer) === normalize(correctAnswerRaw) || 
+                                  (userAnswer.length > 0 && normalize(userAnswer) === normalize(correctAnswerRaw));
+                const feedbackDiv = document.getElementById(`fb_${chapterKey}_${idx}`);
+                if (isCorrect) {
+                    feedbackDiv.innerHTML = '✔️ إجابة صحيحة!';
+                    feedbackDiv.className = 'feedback correct';
+                } else {
+                    feedbackDiv.innerHTML = `❌ غير صحيح. الإجابة الصحيحة: "${correctAnswerRaw}"`;
+                    feedbackDiv.className = 'feedback wrong';
+                }
+            });
+        });
+
+        // إضافة إمكانية الضغط على Enter في حقول الإدخال
+        const inputs = container.querySelectorAll('.answer-input');
+        inputs.forEach((input, i) => {
+            input.addEventListener('keypress', (e) => {
+                if (e.key === 'Enter') {
+                    const checkBtn = input.parentElement.querySelector('.check-btn');
+                    if (checkBtn) checkBtn.click();
+                }
+            });
+        });
+    }
+
+    // تبديل الوضع الليلي والنهاري
+    function initTheme() {
+        const themeBtn = document.getElementById('themeToggleBtn');
+        const isDark = localStorage.getItem('themeMode') === 'dark';
+        if (isDark) {
+            document.body.classList.add('dark');
+            themeBtn.innerHTML = '☀️ الوضع النهاري';
+        } else {
+            document.body.classList.remove('dark');
+            themeBtn.innerHTML = '🌙 الوضع الليلي';
+        }
+        themeBtn.addEventListener('click', () => {
+            document.body.classList.toggle('dark');
+            const nowDark = document.body.classList.contains('dark');
+            localStorage.setItem('themeMode', nowDark ? 'dark' : 'light');
+            themeBtn.innerHTML = nowDark ? '☀️ الوضع النهاري' : '🌙 الوضع الليلي';
+        });
+    }
+
+    // تبديل التبويب بين الفصلين
+    function initTabs() {
+        const tab3 = document.querySelector('.chapter-tab[data-chapter="chapter3"]');
+        const tab4 = document.querySelector('.chapter-tab[data-chapter="chapter4"]');
+        const panel3 = document.getElementById('chapter3Panel');
+        const panel4 = document.getElementById('chapter4Panel');
+
+        function setActive(activeChapter) {
+            if (activeChapter === 'chapter3') {
+                tab3.classList.add('active');
+                tab4.classList.remove('active');
+                panel3.classList.add('active-panel');
+                panel4.classList.remove('active-panel');
+            } else {
+                tab4.classList.add('active');
+                tab3.classList.remove('active');
+                panel4.classList.add('active-panel');
+                panel3.classList.remove('active-panel');
+            }
+        }
+        tab3.addEventListener('click', () => setActive('chapter3'));
+        tab4.addEventListener('click', () => setActive('chapter4'));
+    }
+
+    // التأكد من عدد الأسئلة لكل فصل (20 بالضبط)
+    function validateCounts() {
+        if (chapter3Data.length !== 20) console.error(`الفصل الثالث لديه ${chapter3Data.length} سؤال ويجب 20`);
+        if (chapter4Data.length !== 20) console.error(`الفصل الرابع لديه ${chapter4Data.length} سؤال ويجب 20`);
+        // لن يتم عرض أي خطأ للمستخدم لكن التأكد مطابق للمطلوب
+        return true;
+    }
+
+    // بدء التشغيل
+    function init() {
+        validateCounts();
+        renderQuestions('chapter3Questions', chapter3Data);
+        renderQuestions('chapter4Questions', chapter4Data);
+        initTheme();
+        initTabs();
+    }
+
+    init();
+</script>
+</body>
+</html>
